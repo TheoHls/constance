@@ -55,7 +55,9 @@ Commandes : `npm run dev`, `npm run build` (typecheck inclus), `npm run preview`
 - Home : le bouton check = aujourd'hui (optimiste), précédé de 14 Day dot pour les jours d'avant (hier à droite).
 - Home : appui long sur une carte puis glisser = réordonner (`194:8414`, `useReorder`), sans bordure sur la carte soulevée. Roue Settings (`194:8260`) = Sign out (`195:8558`).
 - Vider une note en l'éditant puis Save la supprime, sans confirmation (`196:9263`).
-- Heatmap : jours avant la création de l'habitude ou après aujourd'hui = Day dot Inactive (75 %, sans bordure, `235:9529`), sauf jour coché ou noté.
+- Day dot Inactive (75 %, sans bordure) existe en S, M, L et « M + note » (Today=false).
+- Habit card (Home) : jours avant la création de l'habitude = Day dot Inactive (L), sauf s'ils sont cochés (`createdDay` passé depuis Home).
+- Heatmap : jours avant la création ou après aujourd'hui = Day dot Inactive (`235:9529`), sauf jour coché. Un jour noté hors période = « M + note » Inactive. Les notes peuvent être écrites avant la date de création.
 - Quit : cochée d'office de `quit_since` à aujourd'hui, jours ratés = checkins `done = false`, croix au lieu du check (`CheckButton type`), aide sous le toggle. Changer de type : le passé est gardé, la règle change aujourd'hui.
 - Jours antérieurs au début : modifiables un par un (Build et Quit), sans jamais avancer le début. Validé.
 - Create / Edit : Save fixe en bas (Sheet footer `235:9800`, surface 75 %, flou).
@@ -85,7 +87,7 @@ Auth : supabase-js, flowType pkce, session persistante. Expliquer ensuite commen
 - [x] 7. Finitions PWA : icône, encoche (bandeau noir dans ScreenHeader, sheets sous l'encoche), clavier (`useKeyboard` dans BottomSheet), portrait : validé sur iPhone
 
 ## Points ouverts
-- REPRISE : toutes les phases sont validées. Day dot (Border/subtle, Inactive 75 %) en ligne, à regarder sur iPhone. Audit Figma / app fait (variables, styles, composants ; écrans : textes et structure, pas au pixel), écarts corrigés dans Figma.
+- REPRISE : toutes les phases sont validées. Day dot Inactive dans Habit card et notes hors période en ligne, à regarder sur iPhone. Description Figma du Day dot : dit encore « Heatmap only » pour Inactive. Audit Figma / app fait (variables, styles, composants ; écrans : textes et structure, pas au pixel), écarts corrigés dans Figma.
 - Figma dans le navigateur intégré : lien `?node-id=`, ~15 s de chargement, clic Cmd pour un calque. `window.figma` (API plugin) sert à lire et sélectionner ; copier / Paste to replace : menu contextuel, pas le clavier. Relevé : `docs/figma-notes.md`.
 - Large text input : dans Figma, Counter existe encore mais Show counter = False par défaut ; non repris dans le code.
 - Habit card : DESIGN_SYSTEM dit Text md pour le nom ; le code suit Figma, Text xl et Neutral/200 (primitive, seule exception aux alias, aussi pour le titre de Add note).

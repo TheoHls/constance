@@ -8,6 +8,8 @@ type HabitCardProps = {
   color: HabitColor
   type?: 'build' | 'quit'
   today: Day
+  /** Jours avant la création : Day dot Inactive, sauf s'ils sont cochés. */
+  createdDay: Day
   doneDays: ReadonlySet<Day>
   onToggleToday: () => void
   onOpen: () => void
@@ -31,7 +33,7 @@ export function HabitCardLoading() {
 }
 
 /** Le bouton check est le jour d'aujourd'hui, les 14 Day dot sont les jours d'avant. */
-export function HabitCard({ label, color, type = 'build', today, doneDays, onToggleToday, onOpen }: HabitCardProps) {
+export function HabitCard({ label, color, type = 'build', today, createdDay, doneDays, onToggleToday, onOpen }: HabitCardProps) {
   const checked = doneDays.has(today)
   return (
     <article
@@ -47,7 +49,7 @@ export function HabitCard({ label, color, type = 'build', today, doneDays, onTog
       </button>
       <div className="flex items-center justify-end gap-[7px]">
         {lastDays(addDays(today, -1), 14).map((day) => (
-          <DayDot key={day} size="L" habit={doneDays.has(day) ? 'done' : 'not done'} />
+          <DayDot key={day} size="L" habit={doneDays.has(day) ? 'done' : day < createdDay ? 'inactive' : 'not done'} />
         ))}
         <CheckButton label={`${label}, done today`} checked={checked} type={type} onToggle={onToggleToday} />
       </div>

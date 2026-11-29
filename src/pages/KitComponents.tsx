@@ -118,6 +118,7 @@ export function KitComponents() {
             <DayDot size={size} habit="done" today />
             <DayDot size={size} habit="not done" />
             <DayDot size={size} habit="not done" today />
+            <DayDot size={size} habit="inactive" />
           </div>
         ))}
       </section>

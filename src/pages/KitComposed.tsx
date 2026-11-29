@@ -10,8 +10,8 @@ import { addDays, formatDay, formatRelative, toDate, toDay, type Day } from '../
 import type { HabitColor } from '../lib/habitColors'
 
 const doneAgo = [1, 2, 4, 5, 6, 8, 11, 14, 15, 21, 27, 28, 30, 55, 61, 89, 120, 170]
-const notesAgo = [1, 5, 13]
-const bodies = ['Felt great after stretching.', 'Short session, back was stiff.', 'First note.']
+const notesAgo = [1, 5, 13, 100]
+const bodies = ['Felt great after stretching.', 'Short session, back was stiff.', 'First note.', 'Before the habit existed.']
 
 export function KitComposed({ color }: { color: HabitColor }) {
   const today = toDay(new Date())
@@ -32,7 +32,7 @@ export function KitComposed({ color }: { color: HabitColor }) {
     <>
       <section className="-mx-8 flex flex-col gap-8">
         <h2 className="px-8 type-h2">Habit card</h2>
-        <HabitCard label="Stretching" color={color} today={today} doneDays={doneDays} onToggleToday={toggleToday} onOpen={() => setSheet('Stretching')} />
+        <HabitCard label="Stretching" color={color} today={today} createdDay={addDays(today, -11)} doneDays={doneDays} onToggleToday={toggleToday} onOpen={() => setSheet('Stretching')} />
       </section>
 
       <section className="flex flex-col gap-12">

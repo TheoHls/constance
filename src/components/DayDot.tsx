@@ -2,7 +2,7 @@ import { NoteIcon } from './NoteIcon'
 
 type DayDotProps = {
   size: 'S' | 'M' | 'L' | 'M + note'
-  /** inactive : Heatmap seulement, avant la création de l'habitude ou après aujourd'hui. */
+  /** inactive : avant la création de l'habitude ou après aujourd'hui (Heatmap, Habit card). */
   habit: 'done' | 'not done' | 'inactive'
   today?: boolean
 }

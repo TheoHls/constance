@@ -36,6 +36,7 @@ export function Home() {
                 color={habit.color}
                 type={habit.type}
                 today={today}
+                createdDay={habit.createdDay}
                 doneDays={doneDays(habit.id)}
                 onToggleToday={() => toggleDay(habit.id, today)}
                 onOpen={() => navigate(`/habits/${habit.id}`)}

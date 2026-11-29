@@ -72,8 +72,8 @@ export function Heatmap({ type = 'default', today, createdDay, doneDays, noteDay
                 )}
                 {week.map((day) => {
                   const noted = type === 'notes' && noteDays?.has(day)
-                  // Un jour coché ou noté garde son apparence.
-                  const inactive = !noted && (day < createdDay || day > today)
+                  // Hors période : Inactive, sauf jour coché (un jour noté garde l'icône).
+                  const inactive = day < createdDay || day > today
                   return (
                     <DayDot
                       key={day}
